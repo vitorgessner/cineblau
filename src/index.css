@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import 'tailwindcss';
+
+@layer base {
+  * {
+    font-family: "Inter", sans-serif;
+    @apply box-border m-0 p-0 text-white
+  }
+
+  body {
+    @apply h-dvh bg-linear-180 from-[#1e252c] to-[#14181c]
+  }
+
+  h1 {
+    font-family: "Familjen Grotesk", sans-serif;
+    @apply text-3xl uppercase font-semibold
+  }
+
+  input {
+    @apply bg-white text-black py-1 px-2 text-xl
+  }
+
+  a.active {
+    @apply font-bold drop-shadow-sm drop-shadow-amber-100
+  }
+}
