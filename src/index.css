@@ -22,6 +22,6 @@
   }
 
   a.active {
-    @apply font-bold drop-shadow-sm drop-shadow-amber-100
+    @apply font-bold drop-shadow-sm drop-shadow-indigo-200
   }
 }
