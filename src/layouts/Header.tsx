@@ -5,13 +5,13 @@ import Nav from "./Nav";
 const Header = () => {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     return (
-        <div className="fixed w-full">
-            <header>
+        <div className="w-full min-h-screen bg-linear-180 from-[#1e252c] to-[#14181c] flex flex-col">
+            <header className="fixed w-full">
                 <div className="bg-[#14181c] p-4 px-16 flex items-center justify-between">
                     <div className="flex items-center gap-4">
                         <img src="src\assets\logo.png" alt="cineblau" width={50} />
                         <h1>Cineblau</h1>
-                        <input type="search" placeholder="search..." className="ml-44" />
+                        <input type="search" placeholder="search..." className="ml-44 bg-[#2B333C] placeholder:text-gray-300" />
                     </div>
                     {!isLoggedIn
                         ?
@@ -31,7 +31,7 @@ const Header = () => {
                 <Nav />
             </header>
 
-            <main>
+            <main className="grow flex justify-center">
                 <Outlet />
             </main>
         </div>

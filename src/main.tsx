@@ -4,17 +4,22 @@ import './index.css';
 import { BrowserRouter, Routes, Route } from 'react-router';
 import Header from './layouts/Header.tsx';
 import NotFound from './shared/components/NotFound.tsx';
-import Index from './features/films/components/index.tsx';
+import Index from './features/films/components/Index.tsx';
+import { QueryClientProvider, QueryClient } from '@tanstack/react-query';
+
+const queryClient = new QueryClient();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
+      <QueryClientProvider client={queryClient}>
       <Routes>
         <Route element={<Header />}>
             <Route path='/' element={<Index />} />
             <Route path='/*' element={<NotFound />} />
         </Route>
       </Routes>
+      </QueryClientProvider>
     </BrowserRouter>
   </StrictMode>,
 )
