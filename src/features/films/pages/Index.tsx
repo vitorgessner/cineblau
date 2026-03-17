@@ -1,13 +1,9 @@
-import { useQuery } from "@tanstack/react-query";
-import getFilms from "../utils/getFilms";
-import FilmCard from "./FilmCard";
+import FilmCard from "../components/FilmCard";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import useFilms from "../hooks/useFilms";
 
 const Index = () => {
-    const { data: films, isLoading, isError, error, } = useQuery({
-        queryKey: ['films'],
-        queryFn: getFilms
-    });
+    const {data: films, isLoading, isError, error} = useFilms();
 
     if (isLoading) return <p>Loading...</p>
 

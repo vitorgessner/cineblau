@@ -4,7 +4,7 @@ import './index.css';
 import { BrowserRouter, Routes, Route } from 'react-router';
 import Header from './layouts/Header.tsx';
 import NotFound from './shared/components/NotFound.tsx';
-import Index from './features/films/components/Index.tsx';
+import Index from './features/films/pages/Index.tsx';
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query';
 
 const queryClient = new QueryClient();
