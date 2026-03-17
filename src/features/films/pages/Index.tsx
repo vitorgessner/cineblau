@@ -1,6 +1,6 @@
 import FilmCard from "../components/FilmCard";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import useFilms from "../hooks/useFilms";
+import {useFilms} from "../hooks/useFilms";
 
 const Index = () => {
     const {data: films, isLoading, isError, error} = useFilms();

@@ -1,11 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
-import getFilms from "../utils/getFilms";
+import {getDetailedFilms, getFilms} from "../utils/getFilms";
 
-const useFilms = () => {
+export const useFilms = () => {
     return useQuery({
         queryKey: ['films'],
         queryFn: getFilms
     });
 }
 
-export default useFilms;
+export const useDetailedFilms = () => {
+    return useQuery({
+        queryKey: ['films'],
+        queryFn: getDetailedFilms
+    });
+}

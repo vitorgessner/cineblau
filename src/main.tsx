@@ -6,6 +6,7 @@ import Header from './layouts/Header.tsx';
 import NotFound from './shared/components/NotFound.tsx';
 import Index from './features/films/pages/Index.tsx';
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query';
+import Films from './features/films/pages/Films.tsx';
 
 const queryClient = new QueryClient();
 
@@ -16,6 +17,7 @@ createRoot(document.getElementById('root')!).render(
       <Routes>
         <Route element={<Header />}>
             <Route path='/' element={<Index />} />
+            <Route path='/films' element={<Films />} />
             <Route path='/*' element={<NotFound />} />
         </Route>
       </Routes>

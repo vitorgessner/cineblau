@@ -10,7 +10,13 @@ interface IFilm {
     posterPath: string
 }
 
-const getFilms = async (): Promise<IFilm[]> => {
+interface IDetailedFilm extends IFilm {
+    directors?: Array<{filmId: number, directorId: number}>
+    cast?: Array<{filmId: number, actorId: number}>
+    genres?: Array<{filmId: number, genreId: number}>
+}
+
+export const getFilms = async (): Promise<IFilm[]> => {
     const response = await axios.get('http://localhost:3000/api/film')
 
     console.log(response.status, response.statusText);
@@ -20,4 +26,12 @@ const getFilms = async (): Promise<IFilm[]> => {
     return response.data.films;
 }
 
-export default getFilms;
+export const getDetailedFilms = async (): Promise<IDetailedFilm[]> => {
+    const response = await axios.get('http://localhost:3000/api/film/detailed')
+
+    console.log(response.status, response.statusText);
+
+    if (!response.data) throw new Error('Error fetching data')
+
+    return response.data.films;
+}
